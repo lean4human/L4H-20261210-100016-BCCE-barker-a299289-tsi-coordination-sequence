@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-100016-BCCE-barker-a299289-tsi-coordination-sequence",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $G$ be the tsi alternating prism graph specified below. For each $n\\in\\mathbb{N}$, let $a(n)$ be the number of vertices at graph distance exactly $n$ from $(0,0,0)$ in $G$. Prove both formulas.\n\n- For every positive even natural number $n$, $2a(n)=13n^2+4$.\n- For every odd natural number $n$, $2a(n)=13n^2+3$.",
+          "title": "Barker’s coordination sequence conjecture for the tsi alternating prism graph (OEIS A299289)",
+          "value": "The formulas give the exact number of vertices at each positive distance in the alternating prism graph and quantify the effect of parity on that count."
+        },
+        "zh": {
+          "statement": "设 $G$ 为下述 tsi 交替棱柱图。对每个 $n\\in\\mathbb{N}$，令 $a(n)$ 为 $G$ 中到原点 $(0,0,0)$ 的图距离恰好等于 $n$ 的顶点数。证明以下两式。\n\n- 对每个正偶数 $n$，有 $2a(n)=13n^2+4$。\n- 对每个奇自然数 $n$，有 $2a(n)=13n^2+3$。",
+          "title": "Barker 关于 tsi 交替棱柱图协调数列的猜想（OEIS A299289）",
+          "value": "这两条公式给出交替棱柱图中每个正距离处的精确顶点数，并刻画计数随半径奇偶性发生的变化。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Colin Barker"
+        ],
+        "locator": "OEIS A299289, FORMULA (%F), the two consecutive a(n) closed-form lines in “Conjectures from Colin Barker, Feb 11 2018”. The TrureTuring archive identifies them as lines 16–17 of the revision 16 plain-text entry.",
+        "path": "README.md",
+        "prior_credit": "Colin Barker proposed the even- and odd-index formulas in OEIS A299289. TrureTuring proved both formulas for the alternating prism graph at the origin in D5.S3.StatisticalMechanics.TsiCoordinationSequence.result at commit 1161e97e2525bf5f234321685d4420c8c52f30a4. The OEIS entry cites Grünbaum’s tiling 12 and links the RCSR tsi net.",
+        "revision": "328957bcdba317c3a8c21b4f841d30411f6c9c48",
+        "sha256": "9e3bda7c3a4fa931756fb0ed69a6168662b62c10dccd3a86e8f253e4449b923e"
+      },
+      "state": "preparing",
+      "target_digest": "f1292fd01644aad800f6332ab0461a651e476ba6773ebd8650a01f1a3e3ac671"
+    }
+  }
 }
