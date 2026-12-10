@@ -24,6 +24,30 @@
           "value": "这两条公式给出交替棱柱图中每个正距离处的精确顶点数，并刻画计数随半径奇偶性发生的变化。"
         }
       },
+      "review": {
+        "boundary_cases": "The entry starts at radius zero with a(0)=1. Zero lies outside both formula branches. The first admissible odd and positive even radii are one and two, which have source sequence values eight and twenty-eight.",
+        "correspondence": {
+          "conclusion": "The positive even branch asserts twice the shell count is 13 times the square of the radius plus 4. The odd branch asserts the same equality with constant 3. The target requires both branches.",
+          "correspondence": "The source quotients are exact in their stated parity classes. Multiplying the two formulas by the positive denominator 2 yields the two natural-number equalities in the frozen README and Lean target.",
+          "definitions": "The frozen graph is on integer triples with horizontal unit edges and vertical or parity-shifted unit-layer edges. The shell function counts vertices at exact graph distance from the fixed origin.",
+          "hypotheses": "The even branch assumes a natural radius that is strictly positive and even. The odd branch assumes an odd natural radius. The layer parity used in adjacency is the parity of the lower integer layer.",
+          "reviewer": "site-review-CANJRpCVp6QUvXINywIGv088OueS3nDKVUzd7urTiIY",
+          "scope": "This target concerns the closed forms at the origin of the specified combinatorial tsi model. The OEIS entry references geometric tiling 12, and the archive records the identification of the model. The generating functions and recurrence have separate source coordinates.",
+          "source_statement": "At OEIS A299289 FORMULA (%F), within the 11 February 2018 Barker block, the consecutive lines give (13*n^2 + 4) / 2 for positive even n and (13*n^2 + 3) / 2 for odd n. The archived HTML places them on lines 256 and 258."
+        },
+        "dependencies": "The frozen proposition uses Mathlib SimpleGraph.dist, Set.ncard and parity predicates. The offered proof imports the pinned TrureTuring result whose graph, shell and claim match the target. The geometric identification is documented in the source archive.",
+        "domains": "The graph ranges over all integer triples, including negative layers. The graph distance and natural cardinality are taken at natural indices, with layer parity independent of the parity of the radius.",
+        "evidence": {
+          "audit_sha256": "89da3afd90a006cb29a5b5443a5b1d3f04a71230b5ad13db46953ea72dfd5d05",
+          "owner_pull_request": 1,
+          "proposal_sha256": "ddf253c4f5e9b32833f9b820ca1c9e19920b5e5cb7265e02bc5e76089779e946"
+        },
+        "nonvacuity": "Every vertex is reachable using vertical and horizontal edges, and every length-n walk stays within coordinate bounds of n about the origin. Each exact-distance shell is finite. The two quantified branches have witnesses n=2 and n=1 respectively.",
+        "preparer": "site-publication-328957bcdba317c3a8c21b4f841d30411f6c9c48",
+        "reviewer": "site-review-CANJRpCVp6QUvXINywIGv088OueS3nDKVUzd7urTiIY",
+        "source_sha256": "9e3bda7c3a4fa931756fb0ed69a6168662b62c10dccd3a86e8f253e4449b923e",
+        "target_digest": "f1292fd01644aad800f6332ab0461a651e476ba6773ebd8650a01f1a3e3ac671"
+      },
       "source": {
         "authors": [
           "Colin Barker"
@@ -34,7 +58,7 @@
         "revision": "328957bcdba317c3a8c21b4f841d30411f6c9c48",
         "sha256": "9e3bda7c3a4fa931756fb0ed69a6168662b62c10dccd3a86e8f253e4449b923e"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "f1292fd01644aad800f6332ab0461a651e476ba6773ebd8650a01f1a3e3ac671"
     }
   }
