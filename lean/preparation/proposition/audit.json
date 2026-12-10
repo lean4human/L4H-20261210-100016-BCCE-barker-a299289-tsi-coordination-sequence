@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At radius zero the shell has the origin alone, consistent with the first entry a(0)=1 in OEIS.",
+      "clause": "coordination-shell",
+      "conclusion": "A vertex is counted precisely when its distance equals n, giving sphere cardinality at the stipulated center.",
+      "definitions": "barkerTsiShell is the natural cardinality of the exact-distance set, using the SimpleGraph metric at the fixed origin.",
+      "dependencies": "Lean uses SimpleGraph.dist and Set.ncard. The upstream shell has the same body with the corresponding graph name.",
+      "hypotheses": "The graph is the one defined in the frozen assumptions. The definition of the shell applies at every natural radius.",
+      "nonvacuity": "Vertical and horizontal moves reach every vertex. A vertex at distance n has all coordinates bounded in absolute value by n.",
+      "quantifiers": "The shell is defined for every natural n and its vertex predicate ranges over all integer triples.",
+      "scope_and_credit": "The source archive supplies the exact-distance interpretation on the coordinate graph at the origin and records its link to the OEIS tiling.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The rules hold on every integer layer, with the same horizontal moves on negative, zero and positive layers.",
+      "clause": "same-layer-edges",
+      "conclusion": "The two disjuncts give exactly the horizontal nearest-neighbor edges of the square lattice within each layer.",
+      "definitions": "The first adjacency disjunct changes the first coordinate by one, and the second changes the second coordinate by one.",
+      "dependencies": "The first two disjuncts of barkerTsiGraph.Adj coincide with the corresponding disjuncts of the pinned tsiGraph.Adj.",
+      "hypotheses": "Both disjuncts require equal layer coordinates and equality of the remaining horizontal coordinate. Either sign of the unit change is admitted.",
+      "nonvacuity": "Each vertex has four distinct same-layer neighbors, since both horizontal coordinates can independently change by a signed unit.",
+      "quantifiers": "The same-layer rules range over every pair of vertices with a common integer third coordinate.",
+      "scope_and_credit": "The coordinate-model rule is stated in the source archive and frozen README. The OEIS closed forms supply the counting claims.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The reverse disjunct tests parity at the lower endpoint. For example, the slab from layer -1 to layer 0 uses the second coordinate shift.",
+      "clause": "consecutive-layer-edges",
+      "conclusion": "Every upward vertical or parity-selected shifted edge is present and the reversed endpoint order gives the same undirected edge.",
+      "definitions": "The third and fourth adjacency disjuncts encode the vertical link and one shifted link, with the shift axis chosen by the lower layer.",
+      "dependencies": "barkerTsiGraph lines 7 to 14 encode the two endpoint orders. The symmetry and looplessness proofs appear on lines 15 to 24.",
+      "hypotheses": "Consecutive layers differ by one. When the lower layer is even, the first coordinate increases by one. When it is odd, the second coordinate increases by one.",
+      "nonvacuity": "A vertical edge exists from every lower-layer vertex. Each lower integer layer has exactly one parity and therefore selects one shifted edge.",
+      "quantifiers": "For every integer triple (i,j,k) the rules cover the adjacent pair of layers k and k+1, in both edge orientations.",
+      "scope_and_credit": "The alternation is the fixed graph model documented by TrureTuring. The graph theorem concerns this orientation rule and this center.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Radius zero is excluded even though it is even. Radius two is the first admitted value and its entry is twenty-eight.",
+      "clause": "positive-even-formula",
+      "conclusion": "The equality 2 * barkerTsiShell n = 13 * n^2 + 4 is the exact source closed form with its denominator cleared.",
+      "definitions": "The quantity barkerTsiShell n counts the exact-distance shell from the origin. The exponent two squares the natural radius.",
+      "dependencies": "This is the first conjunct of wishpool_target_prop and of upstream claim after replacing the graph and shell names.",
+      "hypotheses": "The two premises implement the source restriction to positive even indices. For even n, 13*n^2 + 4 is divisible by two.",
+      "nonvacuity": "The positive even class contains two and every subsequent positive even natural. The shell at each such radius is finite.",
+      "quantifiers": "The branch quantifies over every natural n, with premises 0 < n and Even n in the same branch.",
+      "scope_and_credit": "OEIS HTML line 256 records Barker’s 2018 even-index conjecture. The first component of TrureTuring result proves it for the coordinate model.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first admitted radius is one, with source entry eight. Zero fails the oddness condition.",
+      "clause": "odd-formula",
+      "conclusion": "The equality 2 * barkerTsiShell n = 13 * n^2 + 3 preserves the odd closed form after clearing the exact denominator.",
+      "definitions": "It uses the same exact-distance shell about the origin, and the exponent two again applies to the radius.",
+      "dependencies": "This is the second conjunct of wishpool_target_prop and of upstream claim after replacing the graph and shell names.",
+      "hypotheses": "The sole explicit premise is natural oddness. The number 13*n^2 + 3 is even under that premise.",
+      "nonvacuity": "The odd class includes one and all larger odd naturals. The exact-distance shells are finite by the coordinate bound.",
+      "quantifiers": "The branch quantifies over all natural n and assumes Odd n. Every odd natural is already strictly positive.",
+      "scope_and_credit": "OEIS HTML line 258 records Barker’s 2018 odd-index conjecture. The second component of TrureTuring result proves it for the coordinate model.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "ddf253c4f5e9b32833f9b820ca1c9e19920b5e5cb7265e02bc5e76089779e946",
+  "repository": "lean4human/L4H-20261210-100016-BCCE-barker-a299289-tsi-coordination-sequence",
+  "reviewer_operation": "site-review-CANJRpCVp6QUvXINywIGv088OueS3nDKVUzd7urTiIY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README and Target give one exact-distance shell definition on the same fixed graph, two groups of edge rules and both closed-form obligations. In the source these are the two consecutive Barker closed forms in OEIS FORMULA, with the same parity conditions. The nearby ordinary generating function, recurrence and Spezia exponential generating function are separately located statements. This correspondence uses the coordinate graph interpretation recorded in the TrureTuring archive.",
+  "source_digest": "9e3bda7c3a4fa931756fb0ed69a6168662b62c10dccd3a86e8f253e4449b923e",
+  "target_id": "proposition"
+}
